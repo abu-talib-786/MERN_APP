@@ -1,6 +1,9 @@
-import logo from './logo.svg';
+// import logo from './logo.svg';
+import { useState } from 'react';
 import './App.css';
-import Goal_List from './Components/Goal_List';
+import Goal_List from './Components/Goal_List/Goal_List';
+import New_Goal from './Components/NewGoal/New_Goal';
+
 // 
 // function App() {
   // return (
@@ -24,10 +27,26 @@ import Goal_List from './Components/Goal_List';
 // }
 
 const App = () => {
+
+  const [courseGoals, setCourseGoals] = useState([
+    { id: "1", text: "Finish the course" },
+    { id: "2", text: "Learn all about the course main topic" },
+    { id: "3", text: "Help other students in the course Q&A" },
+  ]); 
+
+  const addNewGoalHandler = (NewGoal) => {
+    setCourseGoals((prevGoals) => {
+      return [...prevGoals, NewGoal]
+    })
+    //setCourseGoals(courseGoals.concat(NewGoal));
+    console.log(courseGoals, "courseGoals array inside addNewGoalHandler");
+  };
+
   return(
     <div className='course-goals'>
       <h2>Course Goals</h2>
-      <Goal_List />
+      <New_Goal onAddGoal={addNewGoalHandler}/>
+      <Goal_List goals={courseGoals}/>
     </div>
   )
 }
